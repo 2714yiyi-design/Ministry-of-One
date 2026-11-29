@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+<!-- 用途：主动联系记录的新增 / 编辑表单 -->
+{% block title %}{{ '编辑' if action == 'edit' else '新增' }}联系记录{% endblock %}
+
+{% block content %}
+{% set results = ['成功', '被拒', '无回复'] %}
+<h1 class="section-title h3">{{ '编辑' if action == 'edit' else '新增' }}主动联系记录</h1>
+
+<div class="card form-card p-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="target_person">联系对象</label>
+      <input class="form-control" id="target_person" name="target_person" required
+             value="{{ log.target_person if log else '' }}" placeholder="例如：学长 A">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="purpose">联系目的</label>
+      <input class="form-control" id="purpose" name="purpose"
+             value="{{ log.purpose if log and log.purpose else '' }}" placeholder="例如：请教部署经验">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="result">结果</label>
+      <select class="form-select" id="result" name="result">
+        {% for r in results %}
+          <option value="{{ r }}" {% if log and log.result == r %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="review">复盘总结</label>
+      <textarea class="form-control" id="review" name="review" rows="3">{{ log.review if log and log.review else '' }}</textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" for="contacted_at">联系日期</label>
+      <input type="date" class="form-control" id="contacted_at" name="contacted_at"
+             value="{{ log.contacted_at if log and log.contacted_at else '' }}">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-amber">保存</button>
+      <a href="{{ url_for('outreach') }}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

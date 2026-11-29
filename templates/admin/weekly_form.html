@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+<!-- 用途：每周复盘的新增 / 编辑表单 -->
+{% block title %}{{ '编辑' if action == 'edit' else '新增' }}复盘{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">{{ '编辑' if action == 'edit' else '新增' }}每周复盘</h1>
+
+<div class="card form-card p-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="week_number">第几周</label>
+      <input type="number" min="1" class="form-control" id="week_number" name="week_number" required
+             value="{{ log.week_number if log else 1 }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="goal">本周目标</label>
+      <textarea class="form-control" id="goal" name="goal" rows="2">{{ log.goal if log and log.goal else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="practice_record">实践记录</label>
+      <textarea class="form-control" id="practice_record" name="practice_record" rows="3">{{ log.practice_record if log and log.practice_record else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="well_done">做得好的地方</label>
+      <textarea class="form-control" id="well_done" name="well_done" rows="2">{{ log.well_done if log and log.well_done else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <!-- 对应数据库字段 fuck_up：这里用更委婉的中文标签展示 -->
+      <label class="form-label" for="fuck_up">踩的坑 / 搞砸的事</label>
+      <textarea class="form-control" id="fuck_up" name="fuck_up" rows="2">{{ log.fuck_up if log and log.fuck_up else '' }}</textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" for="next_time">下次改进</label>
+      <textarea class="form-control" id="next_time" name="next_time" rows="2">{{ log.next_time if log and log.next_time else '' }}</textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-amber">保存</button>
+      <a href="{{ url_for('weekly') }}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

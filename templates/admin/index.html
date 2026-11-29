@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+<!-- 用途：后台首页，展示原生 SQL 统计结果与四个管理入口 -->
+{% block title %}后台管理{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">后台管理</h1>
+<p class="text-muted">欢迎回来，{{ session.get('username') }}。</p>
+
+<h2 class="section-title h5 mt-4">数据概览</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">技能总数</h6>
+        <p class="display-6 mb-0 amber">{{ skill_total }}</p>
+        <small class="text-muted">来源：skills 表</small>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">复盘总数</h6>
+        <p class="display-6 mb-0 amber">{{ weekly_total }}</p>
+        <small class="text-muted">来源：weekly_logs 表</small>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">联系记录总数</h6>
+        <p class="display-6 mb-0 amber">{{ outreach_total }}</p>
+        <small class="text-muted">来源：outreach_logs 表</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 技能分类分布：GROUP BY category + COUNT(*)，用 Bootstrap 进度条展示占比 -->
+<div class="card mt-3">
+  <div class="card-body">
+    <h5 class="card-title">技能分类分布</h5>
+    {% for row in category_stats %}
+      <div class="mb-3">
+        <div class="d-flex justify-content-between">
+          <span class="fw-bold">{{ row.category }}</span>
+          <span class="text-muted small">{{ row.cnt }} 条 · {{ row.percent }}%</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="{{ row.category }} 占比"
+             aria-valuenow="{{ row.percent }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: {{ row.percent }}%">{{ row.percent }}%</div>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-muted">暂无技能数据，先去「管理技能」添加一条吧。</p>
+    {% endfor %}
+  </div>
+</div>
+
+<h2 class="section-title h5 mt-5">管理入口</h2>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mt-2">
+  <div class="col">
+    <div class="card dept-card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">管理技能</h5>
+        <p class="card-text text-muted small">技术部 · skills 表</p>
+        <div class="mt-auto d-flex gap-2">
+          <a href="{{ url_for('admin_skill_add') }}" class="btn btn-amber btn-sm">新增技能</a>
+          <a href="{{ url_for('skills') }}" class="btn btn-outline-secondary btn-sm">查看列表</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card dept-card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">管理复盘</h5>
+        <p class="card-text text-muted small">秘书部 · weekly_logs 表</p>
+        <div class="mt-auto d-flex gap-2">
+          <a href="{{ url_for('admin_weekly_add') }}" class="btn btn-amber btn-sm">新增复盘</a>
+          <a href="{{ url_for('weekly') }}" class="btn btn-outline-secondary btn-sm">查看列表</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card dept-card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">管理联系记录</h5>
+        <p class="card-text text-muted small">外交部 · outreach_logs 表</p>
+        <div class="mt-auto d-flex gap-2">
+          <a href="{{ url_for('admin_outreach_add') }}" class="btn btn-amber btn-sm">新增记录</a>
+          <a href="{{ url_for('outreach') }}" class="btn btn-outline-secondary btn-sm">查看列表</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card dept-card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">配置管理</h5>
+        <p class="card-text text-muted small">site_configs 表 · 关于 / 实践 / 周数</p>
+        <div class="mt-auto d-flex gap-2">
+          <a href="{{ url_for('admin_config') }}" class="btn btn-amber btn-sm">编辑配置</a>
+          <a href="{{ url_for('about') }}" class="btn btn-outline-secondary btn-sm">查看关于</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

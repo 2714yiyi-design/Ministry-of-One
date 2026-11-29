@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+<!-- 用途：关于总社长，正文来自 site_configs.about_content，可在后台「配置管理」编辑 -->
+{% block title %}关于总社长{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">关于总社长</h1>
+<div class="card p-4">
+  {% if about_content and about_content.strip() %}
+    {{ about_content | safe }}
+  {% else %}
+    <div class="empty-state">站长还未填写，请到后台「配置管理」补充内容。</div>
+  {% endif %}
+</div>
+{% endblock %}

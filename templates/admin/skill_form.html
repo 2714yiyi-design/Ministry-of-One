@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+<!-- 用途：技能的新增 / 编辑表单，由 action 与 skill 变量复用同一套模板 -->
+{% block title %}{{ '编辑' if action == 'edit' else '新增' }}技能{% endblock %}
+
+{% block content %}
+{% set categories = ['前端', '后端', '数据库', 'AI', '其他'] %}
+<h1 class="section-title h3">{{ '编辑' if action == 'edit' else '新增' }}技能</h1>
+
+<div class="card form-card p-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="skill_name">技能名称</label>
+      <input class="form-control" id="skill_name" name="skill_name" required
+             value="{{ skill.skill_name if skill else '' }}" placeholder="例如：Flask 路由与模板">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="category">分类</label>
+      <select class="form-select" id="category" name="category">
+        {% for c in categories %}
+          <option value="{{ c }}" {% if skill and skill.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="note">备注 / 心得</label>
+      <textarea class="form-control" id="note" name="note" rows="3"
+                placeholder="简单写下学习心得">{{ skill.note if skill and skill.note else '' }}</textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" for="learned_at">学习日期</label>
+      <input type="date" class="form-control" id="learned_at" name="learned_at"
+             value="{{ skill.learned_at if skill and skill.learned_at else '' }}">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-amber">保存</button>
+      <a href="{{ url_for('skills') }}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+/* 用途：全站配色覆盖，深蓝 #16213e 作主背景，琥珀 #f0a500 作强调色 */
+
+:root {
+  --opc-bg: #16213e;
+  --opc-bg-deep: #0f172a;
+  --opc-surface: #1f2b4d;
+  --opc-surface-alt: #1a2544;
+  --opc-border: #2c3b63;
+  --opc-accent: #f0a500;
+  --opc-accent-hover: #ffb733;
+  --opc-text: #e8ecf5;
+  --opc-muted: #9aa6c4;
+}
+
+/* 基础布局：给固定导航栏留出顶部空间 */
+body {
+  background-color: var(--opc-bg);
+  color: var(--opc-text);
+  padding-top: 72px;
+  min-height: 100vh;
+}
+
+.amber { color: var(--opc-accent) !important; }
+.bg-amber { background-color: var(--opc-accent) !important; color: var(--opc-bg) !important; }
+
+/* 导航栏 */
+.navbar {
+  background-color: var(--opc-bg-deep) !important;
+  border-bottom: 2px solid var(--opc-accent);
+}
+.navbar .navbar-brand { color: var(--opc-accent) !important; }
+.navbar .nav-link { color: var(--opc-text) !important; }
+.navbar .nav-link:hover,
+.navbar .nav-link:focus { color: var(--opc-accent) !important; }
+.navbar-toggler { border-color: var(--opc-accent); }
+.navbar-toggler-icon { filter: invert(1); } /* 深色图标反色，保证在深蓝背景上可见 */
+
+.page-wrap { min-height: 70vh; padding-top: 2rem; padding-bottom: 3rem; }
+
+/* 标题与卡片 */
+.section-title {
+  color: var(--opc-accent);
+  border-left: 4px solid var(--opc-accent);
+  padding-left: .75rem;
+}
+.card { background-color: var(--opc-surface); border: 1px solid var(--opc-border); border-radius: .75rem; }
+.card-title { color: var(--opc-accent); }
+.card-text { color: var(--opc-text); }
+.dept-card {
+  min-width: 0;               /* 允许网格列收缩，长文本不撑破卡片 */
+  overflow-wrap: anywhere;    /* 长英文 / 链接自动换行 */
+  transition: transform .15s ease, border-color .15s ease;
+}
+.dept-card:hover { transform: translateY(-3px); border-color: var(--opc-accent); }
+hr { border-color: var(--opc-border); }
+
+/* 按钮 */
+.btn-amber {
+  background-color: var(--opc-accent);
+  border: 1px solid var(--opc-accent);
+  color: var(--opc-bg);
+  font-weight: 600;
+}
+.btn-amber:hover,
+.btn-amber:focus {
+  background-color: var(--opc-accent-hover);
+  border-color: var(--opc-accent-hover);
+  color: var(--opc-bg);
+}
+.btn-outline-warning { border-color: var(--opc-accent); color: var(--opc-accent); }
+.btn-outline-warning:hover { background-color: var(--opc-accent); color: var(--opc-bg); }
+
+/* 表格 */
+.table { color: var(--opc-text); }
+.table > :not(caption) > * > * { border-color: var(--opc-border); color: var(--opc-text); }
+.table thead th { color: var(--opc-accent); }
+.table.table-striped > tbody > tr:nth-of-type(odd) > * { background-color: var(--opc-surface-alt); }
+.table-hover > tbody > tr:hover > * { background-color: #25335c; }
+
+/* 表单 */
+.form-label { color: var(--opc-accent); font-weight: 600; }
+.form-control,
+.form-select {
+  background-color: var(--opc-surface);
+  color: var(--opc-text);
+  border: 1px solid var(--opc-border);
+}
+.form-control::placeholder { color: var(--opc-muted); }
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--opc-surface);
+  color: var(--opc-text);
+  border-color: var(--opc-accent);
+  box-shadow: 0 0 0 .25rem rgba(240, 165, 0, .25);
+}
+.form-select option { background-color: var(--opc-surface); color: var(--opc-text); }
+
+/* Bootstrap 的 .card 默认 overflow:hidden，会让 sticky 失效，这里放行 */
+.form-card { overflow: visible; }
+.form-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding: 1rem 0 .25rem;
+  background-color: var(--opc-surface);
+  border-top: 1px solid var(--opc-border);
+}
+
+/* 空内容提示：琥珀虚线框，醒目但不刺眼 */
+.empty-state {
+  border: 2px dashed var(--opc-accent);
+  background-color: rgba(240, 165, 0, .10);
+  color: var(--opc-accent);
+  border-radius: .75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 后台统计卡片与进度条 */
+.stat-card { border-left: 4px solid var(--opc-accent); }
+.progress { background-color: var(--opc-surface-alt); height: 1.25rem; }
+.progress-bar {
+  background-color: var(--opc-accent);
+  color: var(--opc-bg);
+  font-weight: 600;
+  font-size: .75rem;
+}
+
+/* 时间线 */
+.timeline-item { border-left: 3px solid var(--opc-accent); padding-left: 1rem; }
+
+/* 页脚 */
+.site-footer { background-color: var(--opc-bg-deep); border-top: 2px solid var(--opc-accent); }
+
+/* 次要文字在深蓝背景上提亮 */
+.text-muted { color: var(--opc-muted) !important; }
+
+/* 移动端：卡片内边距收紧，部门卡片单列铺满自动换行 */
+@media (max-width: 767.98px) {
+  .dept-card .card-body { padding: 1rem; }
+  .page-wrap { padding-top: 1.25rem; }
+  .section-title { font-size: 1.35rem; }
+}
