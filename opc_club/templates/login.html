@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+<!-- 用途：后台登录表单页 -->
+{% block title %}后台登录{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-4">
+    <h1 class="section-title h3 text-center">后台登录</h1>
+    <div class="card p-4">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label" for="username">用户名</label>
+          <input class="form-control" id="username" name="username" required autofocus
+                 placeholder="admin">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">密码</label>
+          <input type="password" class="form-control" id="password" name="password" required
+                 placeholder="admin123">
+        </div>
+        <button type="submit" class="btn btn-amber w-100">登录</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
