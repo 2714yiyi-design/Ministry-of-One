@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+<!-- 用途：实践部，正文来自 site_configs.practice_content，可在后台「配置管理」编辑 -->
+{% block title %}实践部 · 旗舰项目{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">实践部 · 旗舰项目进度</h1>
+<div class="card p-4">
+  {% if practice_content and practice_content.strip() %}
+    {{ practice_content | safe }}
+  {% else %}
+    <div class="empty-state">站长还未填写，请到后台「配置管理」补充内容。</div>
+  {% endif %}
+</div>
+{% endblock %}

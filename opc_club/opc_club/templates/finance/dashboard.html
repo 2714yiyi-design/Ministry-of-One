@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+<!-- 用途：资金看板，展示余额、采购统计与采购单列表；审批按钮走服务层扣费 -->
+{% block title %}资金看板{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <h1 class="section-title h3 mb-0">资金看板</h1>
+  <a href="{{ url_for('finance_new') }}" class="btn btn-amber">+ 发起采购申请</a>
+</div>
+
+<h2 class="section-title h5 mt-4">账户概览</h2>
+<div class="row row-cols-1 row-cols-md-4 g-3">
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">可用余额</h6>
+        <p class="display-6 mb-0 amber">¥{{ dashboard.balance }}</p>
+        <small class="text-muted">初始资金 ¥1000.00</small>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">采购单总数</h6>
+        <p class="display-6 mb-0 amber">{{ dashboard.total }}</p>
+        <small class="text-muted">当前用户的全部申请</small>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">待审批</h6>
+        <p class="display-6 mb-0 amber">{{ dashboard.pending }}</p>
+        <small class="text-muted">等待你确认扣费</small>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <h6 class="card-title">累计支出</h6>
+        <p class="display-6 mb-0 amber">¥{{ dashboard.spent }}</p>
+        <small class="text-muted">已通过订单合计</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title h5 mt-5">采购单</h2>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>单号</th>
+        <th>采购物品</th>
+        <th>最低价供应商</th>
+        <th>金额</th>
+        <th>状态</th>
+        <th>申请时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td class="fw-bold">{{ order.item_name }}</td>
+          <td>{{ order.lowest_supplier or '-' }}</td>
+          <td>¥{{ order.total_amount }}</td>
+          <td>
+            {% if order.status == '待审批' %}
+              <span class="badge bg-warning text-dark">{{ order.status }}</span>
+            {% elif order.status == '已通过' %}
+              <span class="badge bg-success">{{ order.status }}</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ order.status }}</span>
+            {% endif %}
+          </td>
+          <td class="small text-muted">{{ order.created_at }}</td>
+          <td>
+            {% if order.status == '待审批' %}
+              <form method="post" action="{{ url_for('finance_approve', id=order.id) }}"
+                    onsubmit="return confirm('确认按最低价 ¥{{ order.total_amount }} 扣费并审批通过？');">
+                <button type="submit" class="btn btn-sm btn-amber">审批并扣费</button>
+              </form>
+            {% else %}
+              <span class="text-muted small">已处理</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-muted">还没有采购单，点右上角「发起采购申请」创建第一条。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

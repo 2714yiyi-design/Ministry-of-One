@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+<!-- 用途：用户注册页，注册后自动开通 1000 元资金并登录 -->
+{% block title %}注册账号{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-5">
+    <h1 class="section-title h3 text-center">注册账号</h1>
+    <div class="card form-card p-4">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label" for="username">用户名</label>
+          <input class="form-control" id="username" name="username" required minlength="3"
+                 value="{{ request.form.get('username', '') }}" placeholder="至少 3 个字符">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">密码</label>
+          <input type="password" class="form-control" id="password" name="password"
+                 required minlength="6" placeholder="至少 6 个字符">
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="confirm">确认密码</label>
+          <input type="password" class="form-control" id="confirm" name="confirm" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-amber w-100">注册并进入沙盘</button>
+        </div>
+      </form>
+      <p class="text-muted small text-center mt-3 mb-0">
+        已有账号？<a href="{{ url_for('login') }}" class="amber">去登录</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

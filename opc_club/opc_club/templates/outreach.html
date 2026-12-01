@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+<!-- 用途：外交部页面，表格展示全部主动联系记录；登录后可直接编辑/删除 -->
+{% block title %}外交部 · 主动联系{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <h1 class="section-title h3 mb-0">外交部 · 主动联系记录</h1>
+  {% if session.get('user_id') %}
+    <a href="{{ url_for('admin_outreach_add') }}" class="btn btn-amber">+ 新增记录</a>
+  {% endif %}
+</div>
+
+<div class="table-responsive mt-4">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>联系对象</th>
+        <th>目的</th>
+        <th>结果</th>
+        <th>复盘</th>
+        <th>联系日期</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+        <tr>
+          <td class="fw-bold">{{ log.target_person }}</td>
+          <td>{{ log.purpose or '-' }}</td>
+          <td>
+            {% if log.result == '成功' %}
+              <span class="badge bg-success">{{ log.result }}</span>
+            {% elif log.result == '被拒' %}
+              <span class="badge bg-danger">{{ log.result }}</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ log.result }}</span>
+            {% endif %}
+          </td>
+          <td>{{ log.review or '-' }}</td>
+          <td>{{ log.contacted_at or '-' }}</td>
+          <td>
+            {% if session.get('user_id') %}
+              <a class="btn btn-sm btn-outline-warning" href="{{ url_for('admin_outreach_edit', id=log.id) }}">编辑</a>
+              <form method="post" action="{{ url_for('admin_outreach_delete', id=log.id) }}"
+                    class="d-inline" onsubmit="return confirm('确定删除这条记录吗？');">
+                <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-muted">暂无联系记录，去后台添加一条吧。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+<!-- 用途：站点配置管理表单，编辑训练营周数与关于页/实践页正文 -->
+{% block title %}配置管理{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">配置管理</h1>
+<p class="text-muted">保存后前台刷新即可看到新内容。</p>
+
+<div class="card form-card p-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="training_week">当前训练营周数</label>
+      <input type="number" min="1" class="form-control" id="training_week" name="training_week"
+             value="{{ training_week }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="about_content">关于页正文（支持 HTML）</label>
+      <textarea class="form-control" id="about_content" name="about_content" rows="10"
+                placeholder="例如：<h4>自我介绍</h4><p>...</p>">{{ about_content }}</textarea>
+      <div class="form-text text-muted">前台用 | safe 渲染，只填写自己信任的内容。</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="practice_content">实践页正文（支持 HTML）</label>
+      <textarea class="form-control" id="practice_content" name="practice_content" rows="10"
+                placeholder="例如：<h5>项目一</h5><p>状态...</p>">{{ practice_content }}</textarea>
+      <div class="form-text text-muted">这里写旗舰项目进度。</div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-amber">保存配置</button>
+      <a href="{{ url_for('admin_index') }}" class="btn btn-outline-secondary">返回后台</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

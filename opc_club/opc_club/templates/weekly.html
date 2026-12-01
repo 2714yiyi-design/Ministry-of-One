@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+<!-- 用途：秘书部页面，卡片展示全部每周复盘；登录后可直接编辑/删除 -->
+{% block title %}秘书部 · 每周复盘{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <h1 class="section-title h3 mb-0">秘书部 · 每周复盘</h1>
+  {% if session.get('user_id') %}
+    <a href="{{ url_for('admin_weekly_add') }}" class="btn btn-amber">+ 新增复盘</a>
+  {% endif %}
+</div>
+
+<div class="mt-4">
+  {% for log in logs %}
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h5 class="card-title mb-0">第 {{ log.week_number }} 周复盘</h5>
+          <small class="text-muted">记录于 {{ log.created_at }}</small>
+        </div>
+        <hr>
+        <p class="mb-2"><span class="amber fw-bold">本周目标：</span>{{ log.goal or '-' }}</p>
+        <p class="mb-2"><span class="amber fw-bold">实践记录：</span>{{ log.practice_record or '-' }}</p>
+        <p class="mb-2"><span class="amber fw-bold">做得好：</span>{{ log.well_done or '-' }}</p>
+        <p class="mb-2"><span class="amber fw-bold">踩的坑：</span>{{ log.fuck_up or '-' }}</p>
+        <p class="mb-3"><span class="amber fw-bold">下次改进：</span>{{ log.next_time or '-' }}</p>
+
+        {% if session.get('user_id') %}
+          <a class="btn btn-sm btn-outline-warning" href="{{ url_for('admin_weekly_edit', id=log.id) }}">编辑</a>
+          <form method="post" action="{{ url_for('admin_weekly_delete', id=log.id) }}"
+                class="d-inline" onsubmit="return confirm('确定删除这条复盘吗？');">
+            <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <p class="text-muted">暂无复盘记录，去后台添加一条吧。</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+<!-- 用途：技术部页面，表格展示全部技能记录；登录后可直接编辑/删除 -->
+{% block title %}技术部 · 技能清单{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <h1 class="section-title h3 mb-0">技术部 · 技能清单</h1>
+  {% if session.get('user_id') %}
+    <a href="{{ url_for('admin_skill_add') }}" class="btn btn-amber">+ 新增技能</a>
+  {% endif %}
+</div>
+
+<div class="table-responsive mt-4">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>技能名称</th>
+        <th>分类</th>
+        <th>备注</th>
+        <th>学习日期</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in skills %}
+        <tr>
+          <td class="fw-bold">{{ s.skill_name }}</td>
+          <td><span class="badge bg-secondary">{{ s.category }}</span></td>
+          <td>{{ s.note or '-' }}</td>
+          <td>{{ s.learned_at or '-' }}</td>
+          <td>
+            {% if session.get('user_id') %}
+              <a class="btn btn-sm btn-outline-warning" href="{{ url_for('admin_skill_edit', id=s.id) }}">编辑</a>
+              <form method="post" action="{{ url_for('admin_skill_delete', id=s.id) }}"
+                    class="d-inline" onsubmit="return confirm('确定删除这条技能吗？');">
+                <button class="btn btn-sm btn-outline-danger" type="submit">删除</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="text-muted">暂无技能记录，去后台添加一条吧。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

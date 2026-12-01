@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+<!-- 用途：新建采购单，三个供应商比价；金额按最低报价计算，审批时扣费 -->
+{% block title %}新建采购申请{% endblock %}
+
+{% block content %}
+<h1 class="section-title h3">新建采购申请</h1>
+<p class="text-muted">填写物品名称并至少录入一家供应商报价。系统会取<strong class="amber">最低报价</strong>作为采购金额，审批通过时从余额扣除。</p>
+
+<div class="card form-card p-4">
+  <form method="post">
+    <div class="mb-4">
+      <label class="form-label" for="item_name">采购物品</label>
+      <input class="form-control" id="item_name" name="item_name" required
+             value="{{ form.get('item_name', '') if form else '' }}" placeholder="例如：办公笔记本">
+    </div>
+
+    <h5 class="amber">供应商比价</h5>
+    <div class="row g-3 mb-2">
+      {% for i in range(1, 4) %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <label class="form-label" for="supplier_{{ i }}">供应商 {{ i }}</label>
+          <input class="form-control mb-2" id="supplier_{{ i }}" name="supplier_{{ i }}"
+                 value="{{ form.get('supplier_' ~ i, '') if form else '' }}" placeholder="供应商名称">
+          <input type="number" step="0.01" min="0.01" class="form-control" id="price_{{ i }}"
+                 name="price_{{ i }}" value="{{ form.get('price_' ~ i, '') if form else '' }}" placeholder="报价（元）">
+        </div>
+      {% endfor %}
+    </div>
+
+    <p class="text-muted small">空行会被忽略；填了供应商却没填报价会提示错误。至少保留一行完整报价。</p>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-amber">提交申请</button>
+      <a href="{{ url_for('finance_dashboard') }}" class="btn btn-outline-secondary">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
